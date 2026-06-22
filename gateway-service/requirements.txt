@@ -1,0 +1,4 @@
+flask
+requests
+liboqs-python
+kafka-python

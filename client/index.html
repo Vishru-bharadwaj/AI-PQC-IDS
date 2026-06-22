@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI-PQC IDS Client</title>
+    <style>
+        body { font-family: Arial; text-align: center; }
+        input, button { padding: 10px; margin: 5px; }
+    </style>
+</head>
+<body>
+
+<h2>Client - Send Network Logs</h2>
+
+<input type="number" id="requests" placeholder="Requests">
+<input type="number" id="bytes" placeholder="Bytes">
+
+<br>
+
+<button onclick="sendLog()">Send Log</button>
+
+<h3 id="response"></h3>
+
+<script>
+async function sendLog() {
+    const requests = document.getElementById("requests").value;
+    const bytes = document.getElementById("bytes").value;
+
+    const res = await fetch("http://localhost:5001/log", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ requests, bytes })
+    });
+
+    const data = await res.json();
+    document.getElementById("response").innerText = "Server Response: " + data.status;
+}
+</script>
+
+</body>
+</html>
